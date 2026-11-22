@@ -16,6 +16,7 @@ User notes are honoured deterministically: a year mentioned in the notes ("hide
 my 2015 role") excludes any experience whose date range covers that year; a
 skill keyword ("emphasize my Python work") boosts relevant bullets.
 """
+from __future__ import annotations
 import re
 
 from ..llm.provider import SYSTEM_GUARDRAIL, get_provider
@@ -91,7 +92,7 @@ def mirror_vocabulary(bullet: str, jd_text: str) -> tuple[str, bool]:
 
 def _llm_rephrase_bullets(provider, cv: CVData, jd: JDRequirements, opts: TailorOptions,
                           indexed: list[tuple[str, str, float]]) -> dict[str, tuple[str, list[str]]]:
-    src_block = "\n".join(f"[{sid}] {text}" for sid, _text, _s in indexed)
+    src_block = "\n".join(f"[{sid}] {_text}" for sid, _text, _s in indexed)
     facts_block = (
         f"CV summary: {cv.summary}\n"
         f"CV skills: {', '.join(cv.skills[:40])}\n"

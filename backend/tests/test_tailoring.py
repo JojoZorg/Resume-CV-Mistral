@@ -88,3 +88,22 @@ def test_hide_role_note(en_cv, en_jd):
     opts = TailorOptions(user_notes="hide my 2016 role")
     tailored, _ = tailor_cv(en_cv, en_jd, opts)
     assert all(e.company != "Beta Soft" for e in tailored.experience)
+
+
+def test_responsibilities_regex_compiles_and_matches():
+    """Regression: RESPONSIBILITY_VERBS regex fragments must concatenate.
+    Uses a line in the 25-240 char window that triggers re.match."""
+    from app.jd.analyze import analyze_jd
+    jd_text = (
+        "Backend Engineer at Example Corp.\n"
+        "Requirements: 5+ years of experience with Python, REST APIs and PostgreSQL.\n"
+        "Nice to have: Kubernetes, Kafka.\n"
+        "- design and build scalable backend services with Python and SQL\n"
+        "- implement automated tests and CI/CD pipelines with docker\n"
+        "- lead technical decisions across teams and mentor junior developers\n"
+        "Our SaaS company values clear communication.\n"
+    )
+    jd = analyze_jd(jd_text)
+    assert len(jd.responsibilities) >= 2
+    assert jd.required_skills and jd.preferred_skills
+    assert jd.responsibilities[0].lower().startswith(("design", "implement", "lead"))
