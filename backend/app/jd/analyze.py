@@ -35,10 +35,10 @@ PREFERRED_MARKERS = re.compile(
 REQUIRED_MARKERS = re.compile(
     r"(requirements?|must have|obrigat[óo]ri|requisitos|you have|qualifications)", re.I)
 
-RESPONSIBILITY_VERBS = r"(?:develop|design|build|implement|lead|manage|maintain|create|drive|"
-r"own|collaborate|mentor|deliver|optimize|automate|support|write|review|integrate|"
-r"desenvolver|idealizar|construir|implementar|liderar|gerenciar|manter|criar|"
-r"conduzir|colaborar|automatizar|entregar|otimizar|modelar)"
+RESPONSIBILITY_VERBS = (r"(?:develop|design|build|implement|lead|manage|maintain|create|drive|"
+                        r"own|collaborate|mentor|deliver|optimize|automate|support|write|review|"
+                        r"integrate|desenvolver|idealizar|construir|implementar|liderar|gerenciar|"
+                        r"manter|criar|conduzir|colaborar|automatizar|entregar|otimizar|modelar)")
 
 SOFT_SKILLS = [
     ("communication", r"communica|comunica|stakeholder"),
